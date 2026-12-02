@@ -131,12 +131,12 @@ footer p { margin: 0 0 8px; }
   <div class="hero">
     <div>
       <h1>Your e-reader, made a little more fun.</h1>
-      <p class="lead">InkPop is free firmware for the Xteink X4 Pro. Your books on real bookshelves, beautiful covers for the classics, highlights, a reading streak that folds into paper animals, and books sent straight from your phone.</p>
+      <p class="lead">InkPop is free firmware for Xteink e-readers. Your books on real bookshelves, beautiful covers for the classics, highlights, a reading streak that folds into paper animals, and books sent straight from your phone.</p>
       <div class="buttons">
-        <a class="btn primary" href="#install">Install InkPop 1.0</a>
+        <a class="btn primary" href="#install">Install InkPop 1.1</a>
         <a class="btn" href="#features">See what's inside</a>
       </div>
-      <p class="meta">For the Xteink X4 Pro &middot; Free &middot; Installs right from this page</p>
+      <p class="meta">For the Xteink X4 Pro, X4 Classic and X3 &middot; Free &middot; Installs right from this page</p>
     </div>
     <div class="device"><img src="img/home.png" width="480" height="800" alt="InkPop home screen: the cover of Frankenstein, reading time, progress, a paper-boat streak and a Continue reading button"></div>
   </div>
@@ -224,9 +224,9 @@ footer p { margin: 0 0 8px; }
 
     <h3 class="step-title">1. Choose your reader</h3>
     <div class="models" role="radiogroup" aria-label="Your reader">
-      <label class="model"><input type="radio" name="model" value="x4pro" checked><span class="model-card"><b>X4 Pro</b><small>Supported</small></span></label>
-      <label class="model off"><input type="radio" name="model" value="x4classic" disabled><span class="model-card"><b>X4 Classic</b><small>Coming later</small></span></label>
-      <label class="model off"><input type="radio" name="model" value="x3" disabled><span class="model-card"><b>X3</b><small>Not yet</small></span></label>
+      <label class="model"><input type="radio" name="model" value="x4pro" checked><span class="model-card"><b>X4 Pro</b><small>Touch screen &middot; front light</small></span></label>
+      <label class="model"><input type="radio" name="model" value="x4classic"><span class="model-card"><b>X4 Classic</b><small>Buttons only &middot; Beta</small></span></label>
+      <label class="model"><input type="radio" name="model" value="x3"><span class="model-card"><b>X3</b><small>InkPop Lite &middot; Beta</small></span></label>
     </div>
 
     <h3 class="step-title">2. Plug it in</h3>
@@ -234,21 +234,27 @@ footer p { margin: 0 0 8px; }
 
     <h3 class="step-title">3. Install</h3>
     <div class="installer">
-      <esp-web-install-button manifest="install/x4pro/manifest.json">
-        <button slot="activate" class="btn primary big">Install InkPop 1.0</button>
+      <esp-web-install-button id="installer" manifest="install/x4pro/manifest.json">
+        <button slot="activate" class="btn primary big" id="install-label">Install InkPop 1.1 on X4 Pro</button>
         <span slot="unsupported" class="warn">This browser can't talk to USB devices. Open this page in <b>Chrome</b> or <b>Edge</b> on a computer (not a phone).</span>
         <span slot="not-allowed" class="warn">The installer needs a secure page. Open <b>https://agamjotsingh9921-hash.github.io/inkpop-site/</b> directly.</span>
       </esp-web-install-button>
       <ul class="how">
-        <li>Click <b>Install InkPop 1.0</b>, then pick the reader in the list your browser shows (it's often called "USB JTAG/serial debug unit").</li>
+        <li>Click <b>Install</b>, then pick the reader in the list your browser shows (it's often called "USB JTAG/serial debug unit").</li>
         <li>Click <b>Install</b> and keep the cable connected until it says it's done.</li>
         <li>The reader restarts into InkPop. Your books, reading progress and settings stay as they were.</li>
       </ul>
     </div>
 
     <div class="release">
-      <h3>What's in 1.0</h3>
-      <div class="date">December 2026 &middot; first full release</div>
+      <h3>What's new in 1.1</h3>
+      <div class="date">December 2026</div>
+      <ul>
+        <li><b>X4 Classic</b>: every screen works with its eight buttons</li>
+        <li><b>X3</b>: InkPop Lite, the same app fitted to the X3's screen and memory</li>
+        <li>Dark mode in Settings</li>
+      </ul>
+      <h3 style="margin-top:18px">In 1.0</h3>
       <ul>
         <li>Bookshelves, cover grid and filters</li>
         <li>Illustrated covers for the 30 built-in classics</li>
@@ -258,7 +264,8 @@ footer p { margin: 0 0 8px; }
         <li>Reading stats, front light, dark mode, Settings</li>
       </ul>
     </div>
-    <p class="note">If the reader isn't in the list: try another cable or USB port, close any other page or app that uses the reader, and try again. Advanced: <a href="install/x4pro/inkpop-1.0.bin" download>download the firmware file</a>.</p>
+    <p class="note" id="beta-note" hidden>X4 Classic and X3 support is new in 1.1 and marked Beta: it hasn't been tried on many of these readers yet. If something doesn't look right, you can install it again or switch back to any other firmware the same way.</p>
+    <p class="note">If the reader isn't in the list: try another cable or USB port, close any other page or app that uses the reader, and try again. Advanced: <a id="download-link" href="install/x4pro/inkpop-1.1.bin" download>download the firmware file</a> for the chosen model.</p>
   </div>
 </section>
 
@@ -268,5 +275,16 @@ footer p { margin: 0 0 8px; }
     <p>Built on the FreeInk SDK (MIT). The installer uses ESP Web Tools (Apache 2.0). Cover illustrations are in the public domain; fonts are Inter, Liberation and DejaVu under open licenses.</p>
   </div>
 </footer>
+<script>
+  // Point the installer at the chosen model's files.
+  const names = { x4pro: "X4 Pro", x4classic: "X4 Classic", x3: "X3" };
+  document.querySelectorAll('input[name="model"]').forEach((r) => r.addEventListener("change", () => {
+    const m = r.value;
+    document.getElementById("installer").setAttribute("manifest", "install/" + m + "/manifest.json");
+    document.getElementById("install-label").textContent = "Install InkPop 1.1 on " + names[m];
+    document.getElementById("download-link").href = "install/" + m + "/inkpop-1.1.bin";
+    document.getElementById("beta-note").hidden = m === "x4pro";
+  }));
+</script>
 </body>
 </html>

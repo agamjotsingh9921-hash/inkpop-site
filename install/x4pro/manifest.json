@@ -1,6 +1,6 @@
 {
  "name": "InkPop",
- "version": "1.0",
+ "version": "1.1",
  "new_install_prompt_erase": false,
  "new_install_improv_wait_time": 0,
  "builds": [
@@ -20,7 +20,7 @@
      "offset": 57344
     },
     {
-     "path": "inkpop-1.0.bin",
+     "path": "inkpop-1.1.bin",
      "offset": 65536
     }
    ]
